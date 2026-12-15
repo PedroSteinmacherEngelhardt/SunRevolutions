@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://buq7oxhseok0k"]
+
+[ext_resource type="Script" uid="uid://cgbkq6pbt426s" path="res://planet/planet.gd" id="1_m5mx5"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_0hol4"]
+
+[node name="Planet" type="StaticBody2D" unique_id=1522219670]
+collision_layer = 513
+collision_mask = 513
+script = ExtResource("1_m5mx5")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=51279992]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=878845190]
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1086678323]
+occluder = SubResource("OccluderPolygon2D_0hol4")

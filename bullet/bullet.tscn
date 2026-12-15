@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://v6eke6p1m0q8"]
+
+[ext_resource type="Script" uid="uid://cbch8elauwloj" path="res://bullet/bullet.gd" id="1_6wip1"]
+[ext_resource type="Texture2D" uid="uid://dmx1p6eouhb4g" path="res://icon.svg" id="2_0qjqd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yw30f"]
+radius = 24.020824
+
+[node name="Bullet" type="Area2D" unique_id=1384145763]
+script = ExtResource("1_6wip1")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=215731788]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_0qjqd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=565394678]
+shape = SubResource("CircleShape2D_yw30f")
+
+[node name="LifeTimer" type="Timer" parent="." unique_id=675243927]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]

@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bylfwdnau77jc"]
+
+[ext_resource type="Texture2D" uid="uid://dmx1p6eouhb4g" path="res://icon.svg" id="2_0e48y"]
+[ext_resource type="PackedScene" uid="uid://buq7oxhseok0k" path="res://planet/planet.tscn" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://n2x42oiaqvwl" path="res://player/player.tscn" id="3_epypp"]
+[ext_resource type="Script" uid="uid://3spgckqfawac" path="res://sun.gd" id="4_0hol4"]
+
+[sub_resource type="Gradient" id="Gradient_epypp"]
+offsets = PackedFloat32Array(0, 0.41860464, 0.54651165, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.6210369, 0.6210369, 0.6210369, 1, 0.5052425, 0.5052425, 0.5052425, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q6r6c"]
+gradient = SubResource("Gradient_epypp")
+width = 7500
+height = 7000
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Node2D" type="Node2D" unique_id=739171188]
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1156853929]
+position = Vector2(14107, 11082.999)
+scale = Vector2(324.01755, 254.52539)
+texture = ExtResource("2_0e48y")
+
+[node name="Planet" parent="." unique_id=1522219670 instance=ExtResource("2_epypp")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1886537754]
+zoom = Vector2(0.15, 0.15)
+
+[node name="Player" parent="." unique_id=2065446836 instance=ExtResource("3_epypp")]
+position = Vector2(15, -951)
+
+[node name="Sun" type="PointLight2D" parent="." unique_id=1761364580]
+blend_mode = 2
+shadow_enabled = true
+shadow_filter = 1
+texture = SubResource("GradientTexture2D_q6r6c")
+script = ExtResource("4_0hol4")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1843103015]
+color = Color(0.22670749, 0.22670752, 0.22670743, 0.50980395)

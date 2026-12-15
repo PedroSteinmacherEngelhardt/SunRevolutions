@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://n2x42oiaqvwl"]
+
+[ext_resource type="Script" uid="uid://bkryhyfkqsi8c" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://dmx1p6eouhb4g" path="res://icon.svg" id="2_g1dw6"]
+[ext_resource type="Script" uid="uid://cp2ufftpu8lh0" path="res://player/gun.gd" id="3_g1dw6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(128, 127)
+
+[node name="Player" type="CharacterBody2D" unique_id=2065446836]
+script = ExtResource("1_rkbax")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=711741790]
+texture = ExtResource("2_g1dw6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1235091378]
+position = Vector2(1, 0.5)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="Gun" type="Node2D" parent="." unique_id=1909128637]
+script = ExtResource("3_g1dw6")
+
+[node name="Marker2D" type="Marker2D" parent="Gun" unique_id=329048203]
+position = Vector2(127, -1)
+scale = Vector2(1.5839844, 0.2376854)
+
+[node name="Sprite2D" type="Sprite2D" parent="Gun" unique_id=26897992]
+position = Vector2(58, 0)
+scale = Vector2(1.109375, 0.2376854)
+texture = ExtResource("2_g1dw6")
+
+[node name="GunCooldown" type="Timer" parent="Gun" unique_id=4168964]
+wait_time = 0.4
+one_shot = true
+
+[node name="SunCast" type="RayCast2D" parent="." unique_id=1253419462]
+collision_mask = 512
+
+[node name="SunIcon" type="Sprite2D" parent="." unique_id=1963541820]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(3, -169)
+rotation = 0.8150688
+texture = ExtResource("2_g1dw6")
